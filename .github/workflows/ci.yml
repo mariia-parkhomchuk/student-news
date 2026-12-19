@@ -104,7 +104,7 @@ jobs:
   # The Testcontainers tests start a real PostgreSQL in Docker, which GitHub's
   # Ubuntu runners provide. They take longer than the unit tests, so they get
   # their own job and run alongside them rather than in front of them.
-  backend-integration-test:
+  integration-test:
     name: Backend · integration tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -168,7 +168,7 @@ jobs:
   # spending minutes building images for code whose tests already failed.
   package:
     name: Package · container images
-    needs: [frontend-lint, k8s-validate, backend-test, backend-integration-test, frontend-build]
+    needs: [frontend-lint, k8s-validate, backend-test, integration-test, frontend-build]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -198,7 +198,7 @@ jobs:
   ci-status:
     name: CI status
     if: always()
-    needs: [frontend-lint, k8s-validate, backend-test, backend-integration-test, frontend-build, package]
+    needs: [frontend-lint, k8s-validate, backend-test, integration-test, frontend-build, package]
     runs-on: ubuntu-latest
     steps:
       - name: Fail if any stage failed
