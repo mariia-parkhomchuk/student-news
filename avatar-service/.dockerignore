@@ -1,0 +1,18 @@
+# Maven build output
+target/
+
+# Local avatar uploads
+data/
+uploads/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# Logs
+*.log
+
+# Git
+.git/
+.gitignore

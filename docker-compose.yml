@@ -51,6 +51,25 @@ services:
     ports:
       # The UI stays at http://localhost:5173; nginx inside listens on 8080.
       - "5173:8080"
+  avatar-service:
+    build:
+      context: ./avatar-service
+    container_name: student-news-avatar-service
+    ports:
+      - "8090:8090"
+    environment:
+      PORT: 8090
+      UPLOAD_DIR: /data/avatars
+      MAX_BYTES: 2097152
+    volumes:
+      - avatar_data:/data/avatars
+    healthcheck:
+      test: [ "CMD", "wget", "-q", "--spider", "http://localhost:8090/health" ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
 
 volumes:
   postgres_data:
+  avatar_data:
